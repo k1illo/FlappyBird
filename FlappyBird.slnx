@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/Resources/" />
+  <Project Path="../MenuForm/MenuForm.csproj" />
+  <Project Path="FlappyBird.csproj" />
+</Solution>
