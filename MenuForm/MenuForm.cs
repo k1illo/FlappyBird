@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using FlappyBird;
 
 namespace MenuForm
 {
@@ -38,17 +39,21 @@ namespace MenuForm
 
         private void btnPlay_Click(object sender, EventArgs e)
         {
-            int speed = cmbDifficulty.SelectedIndex switch
+            int speed = 7;
+            if (cmbDifficulty.SelectedIndex == 0) speed = 5;
+            else if (cmbDifficulty.SelectedIndex == 2) speed = 9;
+
+
+
+            using (GameForm gameForm = new GameForm(speed, BestScore))
             {
-                0 => 5, //Легкий
-                2 => 9, //Сложный
-                _ => 7  //Средний
-            };
+                this.Hide();
+                gameForm.ShowDialog();
 
-            GameForm gameForm = new GameForm(speed, this);
-
-            this.Hide();
-            gameForm.Show();
+                BestScore = gameForm.SessionBestScore;
+                UpdateBestScoreLabel();
+                this.Show();
+            }
         }
 
         private void btnExit_Click(object sender, EventArgs e)

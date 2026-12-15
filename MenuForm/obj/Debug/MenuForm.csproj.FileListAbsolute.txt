@@ -1,0 +1,14 @@
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.csproj.AssemblyReference.cache
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.MenuForm.resources
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.Properties.Resources.resources
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.csproj.GenerateResource.cache
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.csproj.CoreCompileInputs.cache
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\MenuForm.exe.config
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\MenuForm.exe
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\MenuForm.pdb
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\FlappyBird.exe
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\FlappyBird.pdb
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\FlappyBird.exe.config
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.csproj.Up2Date
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.exe
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.pdb
