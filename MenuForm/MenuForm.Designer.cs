@@ -39,9 +39,9 @@
             // 
             this.pnlLevels.BackColor = System.Drawing.Color.Transparent;
             this.pnlLevels.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pnlLevels.Location = new System.Drawing.Point(264, 273);
+            this.pnlLevels.Location = new System.Drawing.Point(263, 276);
             this.pnlLevels.Name = "pnlLevels";
-            this.pnlLevels.Size = new System.Drawing.Size(465, 63);
+            this.pnlLevels.Size = new System.Drawing.Size(463, 58);
             this.pnlLevels.TabIndex = 0;
             this.pnlLevels.Click += new System.EventHandler(this.pnlLevels_Click);
             // 
@@ -49,9 +49,9 @@
             // 
             this.pnlPlay.BackColor = System.Drawing.Color.Transparent;
             this.pnlPlay.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pnlPlay.Location = new System.Drawing.Point(264, 342);
+            this.pnlPlay.Location = new System.Drawing.Point(263, 346);
             this.pnlPlay.Name = "pnlPlay";
-            this.pnlPlay.Size = new System.Drawing.Size(456, 68);
+            this.pnlPlay.Size = new System.Drawing.Size(463, 60);
             this.pnlPlay.TabIndex = 1;
             this.pnlPlay.Click += new System.EventHandler(this.pnlPlay_Click);
             // 
@@ -59,9 +59,9 @@
             // 
             this.pnlExit.BackColor = System.Drawing.Color.Transparent;
             this.pnlExit.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pnlExit.Location = new System.Drawing.Point(264, 409);
+            this.pnlExit.Location = new System.Drawing.Point(263, 412);
             this.pnlExit.Name = "pnlExit";
-            this.pnlExit.Size = new System.Drawing.Size(465, 61);
+            this.pnlExit.Size = new System.Drawing.Size(463, 61);
             this.pnlExit.TabIndex = 2;
             this.pnlExit.Click += new System.EventHandler(this.pnlExit_Click);
             // 
@@ -69,9 +69,9 @@
             // 
             this.pnlSettings.BackColor = System.Drawing.Color.Transparent;
             this.pnlSettings.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pnlSettings.Location = new System.Drawing.Point(264, 476);
+            this.pnlSettings.Location = new System.Drawing.Point(263, 479);
             this.pnlSettings.Name = "pnlSettings";
-            this.pnlSettings.Size = new System.Drawing.Size(465, 65);
+            this.pnlSettings.Size = new System.Drawing.Size(463, 70);
             this.pnlSettings.TabIndex = 3;
             this.pnlSettings.Click += new System.EventHandler(this.pnlSettings_Click);
             // 

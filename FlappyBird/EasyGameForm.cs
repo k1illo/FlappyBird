@@ -525,6 +525,11 @@ namespace FlappyBird
             }
 
         }
+
+        private void picBird_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 

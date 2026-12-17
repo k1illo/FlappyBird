@@ -39,9 +39,9 @@
             // 
             this.pnlEasy.BackColor = System.Drawing.Color.Transparent;
             this.pnlEasy.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pnlEasy.Location = new System.Drawing.Point(305, 195);
+            this.pnlEasy.Location = new System.Drawing.Point(307, 199);
             this.pnlEasy.Name = "pnlEasy";
-            this.pnlEasy.Size = new System.Drawing.Size(373, 67);
+            this.pnlEasy.Size = new System.Drawing.Size(369, 61);
             this.pnlEasy.TabIndex = 0;
             this.pnlEasy.Click += new System.EventHandler(this.pnlEasy_Click);
             // 
@@ -49,9 +49,9 @@
             // 
             this.pnlMedium.BackColor = System.Drawing.Color.Transparent;
             this.pnlMedium.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pnlMedium.Location = new System.Drawing.Point(305, 268);
+            this.pnlMedium.Location = new System.Drawing.Point(307, 279);
             this.pnlMedium.Name = "pnlMedium";
-            this.pnlMedium.Size = new System.Drawing.Size(373, 69);
+            this.pnlMedium.Size = new System.Drawing.Size(369, 55);
             this.pnlMedium.TabIndex = 1;
             this.pnlMedium.Click += new System.EventHandler(this.pnlMedium_Click);
             // 
@@ -59,9 +59,9 @@
             // 
             this.pnlHard.BackColor = System.Drawing.Color.Transparent;
             this.pnlHard.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pnlHard.Location = new System.Drawing.Point(305, 343);
+            this.pnlHard.Location = new System.Drawing.Point(307, 358);
             this.pnlHard.Name = "pnlHard";
-            this.pnlHard.Size = new System.Drawing.Size(373, 68);
+            this.pnlHard.Size = new System.Drawing.Size(369, 50);
             this.pnlHard.TabIndex = 2;
             this.pnlHard.Click += new System.EventHandler(this.pnlHard_Click);
             // 
@@ -69,9 +69,9 @@
             // 
             this.pnlBack.BackColor = System.Drawing.Color.Transparent;
             this.pnlBack.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pnlBack.Location = new System.Drawing.Point(381, 445);
+            this.pnlBack.Location = new System.Drawing.Point(385, 445);
             this.pnlBack.Name = "pnlBack";
-            this.pnlBack.Size = new System.Drawing.Size(219, 51);
+            this.pnlBack.Size = new System.Drawing.Size(211, 53);
             this.pnlBack.TabIndex = 3;
             this.pnlBack.Click += new System.EventHandler(this.pnlBack_Click);
             // 

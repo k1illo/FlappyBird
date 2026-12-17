@@ -42,20 +42,21 @@
             // picBird
             // 
             this.picBird.BackColor = System.Drawing.Color.Transparent;
-            this.picBird.Image = ((System.Drawing.Image)(resources.GetObject("picBird.Image")));
+            this.picBird.Image = global::FlappyBird.Properties.Resources.BIRD;
             this.picBird.Location = new System.Drawing.Point(136, 230);
             this.picBird.Name = "picBird";
-            this.picBird.Size = new System.Drawing.Size(144, 73);
+            this.picBird.Size = new System.Drawing.Size(140, 73);
             this.picBird.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.picBird.TabIndex = 6;
             this.picBird.TabStop = false;
+            this.picBird.Click += new System.EventHandler(this.picBird_Click);
             // 
             // picBackground
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
-            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.BackgroundImage = global::FlappyBird.Properties.Resources.Level_EASY;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(984, 561);
             this.Controls.Add(this.picBird);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;

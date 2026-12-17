@@ -41,7 +41,7 @@
             this.picBird.Image = global::FlappyBird.Properties.Resources.BIRD;
             this.picBird.Location = new System.Drawing.Point(136, 230);
             this.picBird.Name = "picBird";
-            this.picBird.Size = new System.Drawing.Size(144, 73);
+            this.picBird.Size = new System.Drawing.Size(140, 73);
             this.picBird.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.picBird.TabIndex = 0;
             this.picBird.TabStop = false;
