@@ -1,0 +1,14 @@
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\obj\Debug\Settings.csproj.AssemblyReference.cache
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\obj\Debug\Settings.Settings.resources
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\obj\Debug\Settings.Properties.Resources.resources
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\obj\Debug\Settings.csproj.GenerateResource.cache
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\obj\Debug\Settings.csproj.CoreCompileInputs.cache
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\bin\Debug\Settings.exe.config
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\bin\Debug\Settings.exe
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\bin\Debug\Settings.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\bin\Debug\FlappyBird.exe
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\bin\Debug\FlappyBird.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\bin\Debug\FlappyBird.exe.config
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\obj\Debug\Settings.csproj.Up2Date
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\obj\Debug\Settings.exe
+H:\Личные\Андрей\FlappyBird_Berezin\Settings\obj\Debug\Settings.pdb

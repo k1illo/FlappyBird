@@ -51,7 +51,10 @@ namespace FlappyBird
         public picBackground(int bestScore, bool fromLevels = false)
         {
             InitializeComponent();
-            MusicManager.StopMusic();
+            if (GameSettings.GameMusicEnabled)
+                MusicManager.PlayMenuMusic();
+            else
+                MusicManager.StopMusic();
             coinBox.Size = new Size(75, 75); // Размер монетки
             coinBox.SizeMode = PictureBoxSizeMode.StretchImage;
             coinBox.BackColor = Color.Transparent;
@@ -320,6 +323,9 @@ namespace FlappyBird
 
         private void ResetGame()
         {
+            gravity = GameSettings.Gravity;
+            jumpForce = -GameSettings.JumpForce;
+            pipeSpeed = Math.Max(2, 5 + GameSettings.PlayerSpeedBonus);
             score = 0;
             velocity = 0;
             pipeSpeed = Math.Max(5, this.ClientSize.Width / 220); // Скорость подстраивается под ширину экрана
@@ -497,8 +503,10 @@ namespace FlappyBird
 
                 if (result == DialogResult.Retry)
                 {
-                    // RESTART -> продолжаем уровень
-                    MusicManager.StopMusic();
+                    if (GameSettings.GameMusicEnabled)
+                        MusicManager.PlayMenuMusic();
+                    else
+                        MusicManager.StopMusic();
                     this.Show();
                     ResetGame();
                 }

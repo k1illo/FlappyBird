@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using FlappyBird;
+using MenuForm.Properties;
 using SelectLevels;
 
 namespace MenuForm
@@ -66,5 +67,15 @@ namespace MenuForm
             levelsForm.Dispose();
             this.Show();
         }
+
+        private void pnlSettings_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            using (Settings.Settings settingsForm = new Settings.Settings())
+            {
+                settingsForm.ShowDialog();
+            }
+            this.Show();
         }
     }
+}

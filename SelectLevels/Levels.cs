@@ -80,19 +80,19 @@ namespace SelectLevels
         }
 
         // Тяжёлый уровень
-        //private void pnlHard_Click(object sender, EventArgs e)
-        //{
-        //    using (HardGameForm gameForm = new HardGameForm(BestScore))
-        //    {
-        //        this.Hide();
-        //        gameForm.ShowDialog();
-        //        BestScore = gameForm.SessionBestScore;
+        private void pnlHard_Click(object sender, EventArgs e)
+        {
+            using (HardGameForm gameForm = new HardGameForm(BestScore))
+            {
+                this.Hide();
+                gameForm.ShowDialog();
+                BestScore = gameForm.SessionBestScore;
 
-        //        if (gameForm.GoToMainMenu)
-        //            this.Close();
-        //        else
-        //            this.Show();
-        //    }
-        //}
+                if (gameForm.GoToMainMenu)
+                    this.Close();
+                else
+                    this.Show();
+            }
+        }
     }
 }

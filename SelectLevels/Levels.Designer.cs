@@ -63,6 +63,7 @@
             this.pnlHard.Name = "pnlHard";
             this.pnlHard.Size = new System.Drawing.Size(373, 68);
             this.pnlHard.TabIndex = 2;
+            this.pnlHard.Click += new System.EventHandler(this.pnlHard_Click);
             // 
             // pnlBack
             // 
@@ -86,11 +87,12 @@
             this.Controls.Add(this.pnlEasy);
             this.Controls.Add(this.pnlBack);
             this.Cursor = System.Windows.Forms.Cursors.Default;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.Name = "SelectLevel";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Form1";
+            this.Text = "Flappy Bird";
             this.ResumeLayout(false);
 
         }

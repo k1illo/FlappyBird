@@ -106,6 +106,10 @@
       <Project>{b9aace6e-ed95-4b39-8568-bd8778fb679b}</Project>
       <Name>SelectLevels</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Settings\Settings.csproj">
+      <Project>{37ff42db-8090-4ced-998f-930cdbda90af}</Project>
+      <Name>Settings</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">

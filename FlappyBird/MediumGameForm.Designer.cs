@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MediumGameForm));
             this.picBird = new System.Windows.Forms.PictureBox();
             this.gameTimer = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.picBird)).BeginInit();
@@ -58,10 +59,11 @@
             this.ClientSize = new System.Drawing.Size(984, 561);
             this.Controls.Add(this.picBird);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.Name = "MediumGameForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "MediumGameForm";
+            this.Text = "Flappy Bird";
             ((System.ComponentModel.ISupportInitialize)(this.picBird)).EndInit();
             this.ResumeLayout(false);
 

@@ -19,60 +19,48 @@ namespace FlappyBird
         private Random coinRandom = new Random();
         private bool isCoinActive = false;
 
-        // Настройки для СРЕДНЕГО уровня:
-        private int coinSpawnChance = 60; // Появляются чаще (60% шанс)
-        private int coinBonusPoints = 10; // Добавляют +10 очков
-
-        public bool GoToMainMenu { get; private set; } = false;
-        public bool GoToLevels { get; private set; } = false;
-        public int SessionBestScore { get; set; } = 0;
+        // НАСТРОЙКИ МОНЕТОК (Средний уровень: чаще, +10 очков)
+        private int coinSpawnChance = 60;
+        private int coinBonusPoints = 10;
 
         private bool startedFromLevels;
-        private Image bgSourceImage;
-        private Bitmap cachedBackground;
-        private Image bottomPipeFlipped;
+        public bool GoToMainMenu { get; private set; } = false;
+        public bool GoToLevels { get; private set; } = false;
 
-        // === ФИЗИКА (как в реальной Flappy Bird) ===
-        private float gravity = 0.55f;          // Мягче падение
-        private float jumpForce = -9.2f;        // Прыжок чуть слабее — меньше рывок
-        private float velocity = 0f;
-        private float maxFallSpeed = 14f;       // Мягче терминальная скорость
-        private float rotationAngle = 0f;
-        private float targetRotation = 0f;
+        Image bgSourceImage;
+        Bitmap cachedBackground;
+        Image bottomPipeFlipped;
 
+        // Усложнённые параметры среднего уровня
+        int basePipeSpeed = 7;
+        int speedWaveTick = 0;
+        int lastTopHeight = 200;
+        int gravity = 1;
+        int jumpForce = -13;
+        int velocity = 0;
 
-        // Сглаживание визуальной позиции (убирает дрожание)
-        private float visualY = 0f;
-        private float visualVelocity = 0f;
+        int score = 0;
+        public int SessionBestScore { get; set; } = 0;
 
-        // === АНИМАЦИЯ КРЫЛЬЕВ ===
-        private int wingFrame = 0;
-        private int wingTick = 0;
-        private int wingFlapCounter = 0;        // Счётчик кадров после прыжка
+        PictureBox[] topPipes = new PictureBox[3];
+        PictureBox[] bottomPipes = new PictureBox[3];
+        int[] pipeVerticalDir = new int[3]; // Плавное движение колонн вверх-вниз
+        bool[] pipeScored = new bool[3];
 
-        // === СЛОЖНЫЙ УРОВЕНЬ ===
-        private int basePipeSpeed = 9;
-        private int pipeSpeed = 9;
-        private int lastTopHeight = 200;
-        private int score = 0;
+        int pipeWidth = 175;
+        int pipeGap = 148;     // Заметно уже, чем на лёгком
+        int pipeSpacing = 365; // Колонны идут чаще
 
-        // Две пары труб для бесшовного потока
-        private PictureBox[] topPipes = new PictureBox[2];
-        private PictureBox[] bottomPipes = new PictureBox[2];
-        private bool[] pipeScored = new bool[2];
+        Random rand = new Random();
 
-        private int pipeWidth = 170;
-        private int pipeGap = 140;              // Очень узкий проём
-        private int pipeSpacing = 370;          // Трубы идут часто
-        private int speedWaveTick = 0;
-
-        private Random rand = new Random();
-
-        public MediumGameForm(int bestScore, bool fromLevels = false)
+        public MediumGameForm(int bestScore = 0, bool fromLevels = false)
         {
             InitializeComponent();
-            MusicManager.StopMusic(); // <-- Вписать сюда (музыка выключится, когда начнётся уровень)
-            coinBox.Size = new Size(75, 75);
+            if (GameSettings.GameMusicEnabled)
+                MusicManager.PlayMenuMusic();
+            else
+                MusicManager.StopMusic();
+            coinBox.Size = new Size(70, 70);
             coinBox.SizeMode = PictureBoxSizeMode.StretchImage;
             coinBox.BackColor = Color.Transparent;
             coinBox.Image = Properties.Resources.coin;
@@ -80,17 +68,12 @@ namespace FlappyBird
             this.Controls.Add(coinBox);
             coinBox.BringToFront();
 
-
-            // <-- Вписать эту строчку тоже сюда (музыка сама включится обратно, как только окно уровня закроется)
-            this.FormClosed += (s, e) => MusicManager.PlayMenuMusic();
             SessionBestScore = bestScore;
             startedFromLevels = fromLevels;
 
-            // 1. Забираем фон из формы
-            bgSourceImage = this.BackgroundImage;
+            bgSourceImage = Properties.Resources.Level_MEDIUM;
             this.BackgroundImage = null;
 
-            // 2. Включаем максимальную буферизацию без мерцания
             this.SetStyle(ControlStyles.AllPaintingInWmPaint |
                           ControlStyles.UserPaint |
                           ControlStyles.OptimizedDoubleBuffer, true);
@@ -101,29 +84,30 @@ namespace FlappyBird
             this.ClientSize = new Size(1000, 600);
             this.StartPosition = FormStartPosition.CenterScreen;
 
-            // Прячем всё из дизайнера
             foreach (Control c in this.Controls)
             {
-                c.Visible = false;
+                if (c != coinBox) c.Visible = false;
             }
 
-            // Подписка на таймер
+            if (picBird != null)
+            {
+                picBird.Image = Properties.Resources.BIRD;
+            }
+
             gameTimer.Tick -= gameTimer_Tick;
             gameTimer.Tick += gameTimer_Tick;
             gameTimer.Interval = 20;
             gameTimer.Start();
 
-            // Подписка на клик мышкой
-            this.MouseDown -= MediumGameForm_MouseDown;
-            this.MouseDown += MediumGameForm_MouseDown;
-
             bottomPipeFlipped = (Image)Properties.Resources.Top.Clone();
             bottomPipeFlipped.RotateFlip(RotateFlipType.RotateNoneFlipY);
+
+            this.MouseDown -= MediumGameForm_MouseDown;
+            this.MouseDown += MediumGameForm_MouseDown;
 
             UpdateCachedBackground();
             ResetGame();
         }
-
 
         private void UpdateCachedBackground()
         {
@@ -140,44 +124,14 @@ namespace FlappyBird
             }
         }
 
-        private void CreatePipes()
-        {
-            for (int i = 0; i < 2; i++)
-            {
-                if (topPipes[i] == null)
-                {
-                    topPipes[i] = new PictureBox
-                    {
-                        Image = Properties.Resources.Top,
-                        SizeMode = PictureBoxSizeMode.StretchImage,
-                        BackColor = Color.Transparent
-                    };
-                    this.Controls.Add(topPipes[i]);
-                }
-
-                if (bottomPipes[i] == null)
-                {
-                    bottomPipes[i] = new PictureBox
-                    {
-                        Image = Properties.Resources.Bottom,
-                        SizeMode = PictureBoxSizeMode.StretchImage,
-                        BackColor = Color.Transparent
-                    };
-                    this.Controls.Add(bottomPipes[i]);
-                }
-            }
-
-            picBird.BringToFront();
-        }
-
         private void SpawnPipePair(int index, int startX)
         {
             if (topPipes[index] == null) topPipes[index] = new PictureBox();
             if (bottomPipes[index] == null) bottomPipes[index] = new PictureBox();
 
-            int margin = 60;
+            int margin = 65;
             int maxTopHeight = this.ClientSize.Height - pipeGap - margin;
-            int maxStep = 210; // Большие перепады по вертикали
+            int maxStep = 210; // Сильные перепады высоты между соседними колоннами
 
             int minAllowed = Math.Max(margin, lastTopHeight - maxStep);
             int maxAllowed = Math.Min(maxTopHeight, lastTopHeight + maxStep);
@@ -200,92 +154,61 @@ namespace FlappyBird
             bottomPipes[index].Location = new Point(startX, bottomY);
             bottomPipes[index].Size = new Size(pipeWidth, bottomHeight);
 
+            // Каждая вторая пара колонн плавно двигается вверх или вниз
+            pipeVerticalDir[index] = (index % 2 == 0) ? (rand.Next(0, 2) == 0 ? 1 : -1) : 0;
             pipeScored[index] = false;
-        }
-
-        private void Jump()
-        {
-            velocity = jumpForce;
-            // Запускаем быстрый взмах крыльев (4 кадра)
-            wingFlapCounter = 4;
         }
 
         private void gameTimer_Tick(object sender, EventArgs e)
         {
-            // 1. Колебание скорости труб
+            // 1. Волнообразное ускорение
             speedWaveTick++;
-            double wave = Math.Sin(speedWaveTick * 0.06);
+            double wave = Math.Sin(speedWaveTick * 0.07);
             int effectiveSpeed = basePipeSpeed + (wave > 0.3 ? 1 : 0);
 
-            // 2. ПЛАВНАЯ ФИЗИКА ПТИЧКИ
+            // 2. Физика птички
             velocity += gravity;
-            if (velocity > maxFallSpeed) velocity = maxFallSpeed;
+            if (velocity > 13) velocity = 13;
+            picBird.Top += velocity;
 
-            // Обновляем целевую позицию
-            float newTop = picBird.Top + velocity;
-
-            // Мягкий потолок
-            if (newTop < 0)
+            if (picBird.Top < 0)
             {
-                newTop = 0;
+                picBird.Top = 0;
                 velocity = 0;
             }
 
-            picBird.Top = (int)Math.Round(newTop);
-
-            // 3. НАКЛОН (плавная интерполяция)
-            float desiredAngle;
-            if (velocity < 0)
-            {
-                // Летим вверх — нос задирается
-                desiredAngle = -22f;
-            }
-            else
-            {
-                // Падаем — клюём вниз, но плавно
-                desiredAngle = Math.Min(85f, velocity * 3.2f);
-            }
-
-            // Плавное сглаживание угла
-            rotationAngle += (desiredAngle - rotationAngle) * 0.12f;
-
-            // 4. АНИМАЦИЯ КРЫЛЬЕВ (без резкого ScaleTransform)
-            if (wingFlapCounter > 0)
-            {
-                wingTick++;
-                if (wingTick % 2 == 0)
-                {
-                    wingFrame = (wingFrame + 1) % 3;
-                    wingFlapCounter--;
-                }
-            }
-            else
-            {
-                wingFrame = 0;
-            }
-
-            // 5. ХИТБОКС ПТИЧКИ
-            int hitboxOffsetX = 12;
-            int hitboxOffsetY = 10;
-            int hitboxWidth = picBird.Width - 24;
-            int hitboxHeight = picBird.Height - 20;
-
             Rectangle birdHitbox = new Rectangle(
-                picBird.Left + hitboxOffsetX,
-                picBird.Top + hitboxOffsetY,
-                hitboxWidth,
-                hitboxHeight
+                picBird.Left + 25,
+                picBird.Top + 10,
+                picBird.Width - 36,
+                picBird.Height - 20
             );
 
             int birdCenterX = picBird.Left + (picBird.Width / 2);
 
-            // 6. ТРУБЫ, ОЧКИ, СТОЛКНОВЕНИЯ
+            // 3. Движение колонн, очки и столкновения
             for (int i = 0; i < topPipes.Length; i++)
             {
                 if (topPipes[i] == null) continue;
 
                 topPipes[i].Left -= effectiveSpeed;
                 bottomPipes[i].Left -= effectiveSpeed;
+
+                // Плавное вертикальное смещение подвижных колонн
+                if (pipeVerticalDir[i] != 0)
+                {
+                    int nextTopHeight = topPipes[i].Height + pipeVerticalDir[i];
+                    if (nextTopHeight < 55 || nextTopHeight + pipeGap > this.ClientSize.Height - 55)
+                    {
+                        pipeVerticalDir[i] = -pipeVerticalDir[i];
+                    }
+                    else
+                    {
+                        topPipes[i].Height = nextTopHeight;
+                        bottomPipes[i].Top = nextTopHeight + pipeGap;
+                        bottomPipes[i].Height = this.ClientSize.Height - bottomPipes[i].Top;
+                    }
+                }
 
                 if (!pipeScored[i] && topPipes[i].Right < birdCenterX)
                 {
@@ -295,7 +218,8 @@ namespace FlappyBird
                     if (score > SessionBestScore)
                         SessionBestScore = score;
 
-                    if (score % 2 == 0)
+                    // Ускорение каждые 3 очка
+                    if (score % 3 == 0)
                         basePipeSpeed++;
                 }
 
@@ -310,20 +234,21 @@ namespace FlappyBird
 
                     SpawnPipePair(i, maxRightX + pipeSpacing);
 
-                    // Спавн монетки при появлении новой пары труб
                     if (!isCoinActive && coinRandom.Next(1, 101) <= coinSpawnChance)
                     {
                         isCoinActive = true;
                         coinBox.Visible = true;
                         coinBox.Left = topPipes[i].Left + (topPipes[i].Width / 2) - (coinBox.Width / 2);
+
                         int gapCenter = (topPipes[i].Bottom + bottomPipes[i].Top) / 2;
                         coinBox.Top = gapCenter - (coinBox.Height / 2);
+
                         coinBox.BringToFront();
                     }
                 }
 
-                Rectangle topHitbox = Rectangle.Inflate(topPipes[i].Bounds, -10, -4);
-                Rectangle bottomHitbox = Rectangle.Inflate(bottomPipes[i].Bounds, -10, -4);
+                Rectangle topHitbox = Rectangle.Inflate(topPipes[i].Bounds, -11, -4);
+                Rectangle bottomHitbox = Rectangle.Inflate(bottomPipes[i].Bounds, -11, -4);
 
                 if (birdHitbox.IntersectsWith(topHitbox) || birdHitbox.IntersectsWith(bottomHitbox))
                 {
@@ -332,7 +257,7 @@ namespace FlappyBird
                 }
             }
 
-            // 7. ДВИЖЕНИЕ И СБОР МОНЕТКИ (вынесено из цикла труб, скорость синхронизирована с effectiveSpeed)
+            // 4. Монетка (+10 очков)
             if (isCoinActive)
             {
                 coinBox.Left -= effectiveSpeed;
@@ -343,9 +268,7 @@ namespace FlappyBird
                     score += coinBonusPoints;
 
                     if (score > SessionBestScore)
-                    {
                         SessionBestScore = score;
-                    }
 
                     isCoinActive = false;
                     coinBox.Visible = false;
@@ -357,7 +280,6 @@ namespace FlappyBird
                 }
             }
 
-            // 8. Проигрыш при падении
             if (birdHitbox.Bottom >= this.ClientSize.Height)
             {
                 ShowGameOver();
@@ -372,7 +294,7 @@ namespace FlappyBird
             if (keyData == Keys.Space || keyData == Keys.Up)
             {
                 MusicManager.PlayJump();
-                Jump();
+                velocity = jumpForce;
                 return true;
             }
             return base.ProcessCmdKey(ref msg, keyData);
@@ -380,33 +302,28 @@ namespace FlappyBird
 
         private void MediumGameForm_MouseDown(object sender, MouseEventArgs e)
         {
-            Jump();
+            MusicManager.PlayJump();
+            velocity = jumpForce;
         }
 
         private void ResetGame()
         {
-            isCoinActive = false;
-            coinBox.Visible = false;
-            visualY = picBird.Top;
-            visualVelocity = 0f;
-            rotationAngle = 0f;
-            targetRotation = 0f;
+            gravity = GameSettings.Gravity;
+            jumpForce = -GameSettings.JumpForce;
+            basePipeSpeed = Math.Max(3, 7 + GameSettings.PlayerSpeedBonus);
             score = 0;
-            velocity = 0f;
-            rotationAngle = 0f;
+            velocity = 0;
             speedWaveTick = 0;
-            wingFrame = 0;
-            wingFlapCounter = 0;
-
-            // Сложный уровень: высокая базовая скорость
-            basePipeSpeed = Math.Max(9, this.ClientSize.Width / 150);
-            pipeSpeed = basePipeSpeed;
+            basePipeSpeed = 7;
 
             picBird.Location = new Point((int)(this.ClientSize.Width * 0.12), this.ClientSize.Height / 2);
 
-            int dynamicSpacing = (int)(this.ClientSize.Width * 0.62);
             SpawnPipePair(0, this.ClientSize.Width + 50);
-            SpawnPipePair(1, this.ClientSize.Width + 50 + dynamicSpacing);
+            SpawnPipePair(1, this.ClientSize.Width + 50 + pipeSpacing);
+            SpawnPipePair(2, this.ClientSize.Width + 50 + pipeSpacing * 2);
+
+            isCoinActive = false;
+            coinBox.Visible = false;
 
             gameTimer.Start();
         }
@@ -458,37 +375,6 @@ namespace FlappyBird
             }
         }
 
-        // Рисует птичку с учётом угла наклона
-        private void DrawBirdRotated(Graphics g)
-        {
-            if (picBird == null || picBird.Image == null) return;
-
-            GraphicsState state = g.Save();
-
-            float centerX = picBird.Left + picBird.Width / 2f;
-            float centerY = picBird.Top + picBird.Height / 2f;
-
-            g.TranslateTransform(centerX, centerY);
-            g.RotateTransform(rotationAngle);
-            g.TranslateTransform(-centerX, -centerY);
-
-            // Убрали резкий ScaleTransform — он давал визуальный дёрг.
-            // Вместо этого — лёгкое вертикальное смещение при взмахе.
-            float flapOffset = wingFlapCounter > 0 && wingFlapCounter % 2 == 0 ? -1f : 0f;
-            Rectangle drawRect = new Rectangle(
-                picBird.Left,
-                picBird.Top + (int)flapOffset,
-                picBird.Width,
-                picBird.Height
-            );
-
-            g.InterpolationMode = InterpolationMode.NearestNeighbor;
-            g.PixelOffsetMode = PixelOffsetMode.Half;
-            g.DrawImage(picBird.Image, drawRect);
-
-            g.Restore(state);
-        }
-
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -496,13 +382,11 @@ namespace FlappyBird
             g.InterpolationMode = InterpolationMode.NearestNeighbor;
             g.PixelOffsetMode = PixelOffsetMode.Half;
 
-            // 1. Фон
             if (cachedBackground != null)
             {
                 g.DrawImageUnscaled(cachedBackground, 0, 0);
             }
 
-            // 2. Трубы
             if (topPipes != null)
             {
                 for (int k = 0; k < topPipes.Length; k++)
@@ -515,10 +399,11 @@ namespace FlappyBird
                 }
             }
 
-            // 3. Птичка с наклоном
-            DrawBirdRotated(g);
+            if (picBird != null && picBird.Image != null)
+            {
+                g.DrawImage(picBird.Image, picBird.Bounds);
+            }
 
-            // 4. Счёт и рекорд
             DrawPixelArtText(g, "СЧЁТ: " + score, 20, 18, 2, Color.FromArgb(255, 220, 215), Color.FromArgb(255, 15, 15));
             DrawPixelArtText(g, "РЕКОРД: " + SessionBestScore, 20, 56, 2, Color.FromArgb(255, 105, 95), Color.FromArgb(220, 0, 10));
         }
@@ -591,25 +476,26 @@ namespace FlappyBird
 
                 if (result == DialogResult.Retry)
                 {
-                    MusicManager.StopMusic();
+                    if (GameSettings.GameMusicEnabled)
+                        MusicManager.PlayMenuMusic();
+                    else
+                        MusicManager.StopMusic();
                     this.Show();
                     ResetGame();
                 }
                 else if (result == DialogResult.Cancel)
                 {
                     GoToMainMenu = true;
+                    MusicManager.PlayMenuMusic();
                     this.Close();
                 }
                 else
                 {
                     GoToMainMenu = false;
+                    MusicManager.PlayMenuMusic();
                     this.Close();
                 }
             }
         }
     }
 }
-
-
-
-

@@ -34,3 +34,6 @@ H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.exe
 H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.pdb
 H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\Interop.WMPLib.dll
 H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.csproj.ResolveComReference.cache
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\Settings.exe
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\Settings.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\Settings.exe.config

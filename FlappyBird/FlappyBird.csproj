@@ -120,6 +120,7 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Resources\icon.ico" />
     <Content Include="Resources\coin.png" />
     <Content Include="Resources\music_menu.wav" />
     <Content Include="Resources\BIRD.png" />
@@ -133,6 +134,7 @@
     <Content Include="Resources\Select_Levels.png" />
     <Content Include="Resources\die.wav" />
     <Content Include="Resources\point.wav" />
+    <Content Include="Resources\Settings.png" />
     <Content Include="Resources\Top.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

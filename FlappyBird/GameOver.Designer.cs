@@ -75,9 +75,10 @@
             this.Controls.Add(this.pnlMenu);
             this.Controls.Add(this.pnlRestart);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "GameOver";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "GameOver";
+            this.Text = "Flappy Bird";
             this.ResumeLayout(false);
 
         }

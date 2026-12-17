@@ -61,7 +61,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "picBackground";
-            this.Text = "FlappyBird";
+            this.Text = "Flappy Bird";
             ((System.ComponentModel.ISupportInitialize)(this.picBird)).EndInit();
             this.ResumeLayout(false);
 
