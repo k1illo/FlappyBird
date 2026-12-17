@@ -46,6 +46,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BonusGameForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BonusGameForm.Designer.cs">
+      <DependentUpon>BonusGameForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="EasyGameForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -73,6 +79,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="BonusGameForm.resx">
+      <DependentUpon>BonusGameForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="EasyGameForm.resx">
       <DependentUpon>EasyGameForm.cs</DependentUpon>
     </EmbeddedResource>

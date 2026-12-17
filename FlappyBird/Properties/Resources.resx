@@ -121,6 +121,9 @@
   <data name="BIRD" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BIRD.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="BIRD_BONUS" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\13A379D9-C02F-4E16-B6E3-C160541869E2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="Bottom" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Bottom.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -132,6 +135,9 @@
   </data>
   <data name="fly" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\fly.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Level_BONUS" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\16BE68A2-C1A1-4AEB-85A0-04CD80F838C1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Level_EASY" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Level_EASY.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

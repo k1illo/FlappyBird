@@ -36,24 +36,13 @@ namespace MenuForm
 
         private void pnlPlay_Click(object sender, EventArgs e)
         {
-            picBackground gameForm = new picBackground(BestScore, false);
             this.Hide();
-            gameForm.ShowDialog();
-
-            BestScore = gameForm.SessionBestScore;
-            bool openLevels = gameForm.GoToLevels;
-            gameForm.Dispose();
-
-            if (openLevels)
+            using (BonusGameForm bonusGame = new BonusGameForm())
             {
-                // Нажали EXIT в бонусном уровне -> переходим к выбору уровней
-                pnlLevels_Click(sender, e);
+                bonusGame.ShowDialog();
             }
-            else
-            {
-                // Нажали MAIN MENU -> возвращаемся в главное меню
-                this.Show();
-            }
+            this.Show();
+            MusicManager.PlayMenuMusic();
         }
 
 

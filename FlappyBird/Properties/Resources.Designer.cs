@@ -73,6 +73,16 @@ namespace FlappyBird.Properties {
         /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap BIRD_BONUS {
+            get {
+                object obj = ResourceManager.GetObject("BIRD_BONUS", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Bottom {
             get {
                 object obj = ResourceManager.GetObject("Bottom", resourceCulture);
@@ -105,6 +115,16 @@ namespace FlappyBird.Properties {
         internal static System.IO.UnmanagedMemoryStream fly {
             get {
                 return ResourceManager.GetStream("fly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Level_BONUS {
+            get {
+                object obj = ResourceManager.GetObject("Level_BONUS", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
             }
         }
         
