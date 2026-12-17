@@ -7,8 +7,30 @@ D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bi
 D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\MenuForm.exe
 D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\MenuForm.pdb
 D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\FlappyBird.exe
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\SelectLevels.exe
 D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\FlappyBird.pdb
 D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\FlappyBird.exe.config
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\SelectLevels.pdb
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\bin\Debug\SelectLevels.exe.config
 D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.csproj.Up2Date
 D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.exe
 D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\MenuForm.exe.config
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\MenuForm.exe
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\MenuForm.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\FlappyBird.exe
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\SelectLevels.exe
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\FlappyBird.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\FlappyBird.exe.config
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\SelectLevels.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\bin\Debug\SelectLevels.exe.config
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.csproj.AssemblyReference.cache
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.MenuForm.resources
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.Properties.Resources.resources
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.csproj.GenerateResource.cache
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.csproj.CoreCompileInputs.cache
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.csproj.Up2Date
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.exe
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\Interop.WMPLib.dll
+H:\Личные\Андрей\FlappyBird_Berezin\MenuForm\obj\Debug\MenuForm.csproj.ResolveComReference.cache

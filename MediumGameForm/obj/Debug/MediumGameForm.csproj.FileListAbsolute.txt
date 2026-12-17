@@ -1,0 +1,4 @@
+H:\Личные\Андрей\FlappyBird_Berezin\MediumGameForm\obj\Debug\MediumGameForm.csproj.AssemblyReference.cache
+H:\Личные\Андрей\FlappyBird_Berezin\MediumGameForm\obj\Debug\MediumGameForm.Properties.Resources.resources
+H:\Личные\Андрей\FlappyBird_Berezin\MediumGameForm\obj\Debug\MediumGameForm.csproj.GenerateResource.cache
+H:\Личные\Андрей\FlappyBird_Berezin\MediumGameForm\obj\Debug\MediumGameForm.csproj.CoreCompileInputs.cache

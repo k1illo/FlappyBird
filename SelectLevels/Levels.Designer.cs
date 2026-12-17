@@ -29,18 +29,50 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SelectLevel));
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.pnlEasy = new System.Windows.Forms.Panel();
+            this.pnlMedium = new System.Windows.Forms.Panel();
+            this.pnlHard = new System.Windows.Forms.Panel();
+            this.pnlBack = new System.Windows.Forms.Panel();
             this.SuspendLayout();
             // 
-            // panel1
+            // pnlEasy
             // 
-            this.panel1.BackColor = System.Drawing.Color.Transparent;
-            this.panel1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.panel1.Location = new System.Drawing.Point(305, 195);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(373, 67);
-            this.panel1.TabIndex = 0;
-            this.panel1.Click += new System.EventHandler(this.panel1_Click);
+            this.pnlEasy.BackColor = System.Drawing.Color.Transparent;
+            this.pnlEasy.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pnlEasy.Location = new System.Drawing.Point(305, 195);
+            this.pnlEasy.Name = "pnlEasy";
+            this.pnlEasy.Size = new System.Drawing.Size(373, 67);
+            this.pnlEasy.TabIndex = 0;
+            this.pnlEasy.Click += new System.EventHandler(this.pnlEasy_Click);
+            // 
+            // pnlMedium
+            // 
+            this.pnlMedium.BackColor = System.Drawing.Color.Transparent;
+            this.pnlMedium.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pnlMedium.Location = new System.Drawing.Point(305, 268);
+            this.pnlMedium.Name = "pnlMedium";
+            this.pnlMedium.Size = new System.Drawing.Size(373, 69);
+            this.pnlMedium.TabIndex = 1;
+            this.pnlMedium.Click += new System.EventHandler(this.pnlMedium_Click);
+            // 
+            // pnlHard
+            // 
+            this.pnlHard.BackColor = System.Drawing.Color.Transparent;
+            this.pnlHard.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pnlHard.Location = new System.Drawing.Point(305, 343);
+            this.pnlHard.Name = "pnlHard";
+            this.pnlHard.Size = new System.Drawing.Size(373, 68);
+            this.pnlHard.TabIndex = 2;
+            // 
+            // pnlBack
+            // 
+            this.pnlBack.BackColor = System.Drawing.Color.Transparent;
+            this.pnlBack.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pnlBack.Location = new System.Drawing.Point(381, 445);
+            this.pnlBack.Name = "pnlBack";
+            this.pnlBack.Size = new System.Drawing.Size(219, 51);
+            this.pnlBack.TabIndex = 3;
+            this.pnlBack.Click += new System.EventHandler(this.pnlBack_Click);
             // 
             // SelectLevel
             // 
@@ -49,7 +81,10 @@
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(984, 561);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.pnlHard);
+            this.Controls.Add(this.pnlMedium);
+            this.Controls.Add(this.pnlEasy);
+            this.Controls.Add(this.pnlBack);
             this.Cursor = System.Windows.Forms.Cursors.Default;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
@@ -62,7 +97,10 @@
 
         #endregion
 
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel pnlEasy;
+        private System.Windows.Forms.Panel pnlMedium;
+        private System.Windows.Forms.Panel pnlHard;
+        private System.Windows.Forms.Panel pnlBack;
     }
 }
 

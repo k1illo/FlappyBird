@@ -38,9 +38,9 @@
             // 
             this.pnlLevels.BackColor = System.Drawing.Color.Transparent;
             this.pnlLevels.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pnlLevels.Location = new System.Drawing.Point(231, 267);
+            this.pnlLevels.Location = new System.Drawing.Point(255, 292);
             this.pnlLevels.Name = "pnlLevels";
-            this.pnlLevels.Size = new System.Drawing.Size(524, 93);
+            this.pnlLevels.Size = new System.Drawing.Size(478, 72);
             this.pnlLevels.TabIndex = 0;
             this.pnlLevels.Click += new System.EventHandler(this.pnlLevels_Click);
             // 
@@ -48,9 +48,9 @@
             // 
             this.pnlPlay.BackColor = System.Drawing.Color.Transparent;
             this.pnlPlay.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pnlPlay.Location = new System.Drawing.Point(322, 366);
+            this.pnlPlay.Location = new System.Drawing.Point(264, 370);
             this.pnlPlay.Name = "pnlPlay";
-            this.pnlPlay.Size = new System.Drawing.Size(345, 73);
+            this.pnlPlay.Size = new System.Drawing.Size(456, 79);
             this.pnlPlay.TabIndex = 1;
             this.pnlPlay.Click += new System.EventHandler(this.pnlPlay_Click);
             // 
@@ -58,9 +58,9 @@
             // 
             this.pnlExit.BackColor = System.Drawing.Color.Transparent;
             this.pnlExit.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pnlExit.Location = new System.Drawing.Point(377, 445);
+            this.pnlExit.Location = new System.Drawing.Point(324, 455);
             this.pnlExit.Name = "pnlExit";
-            this.pnlExit.Size = new System.Drawing.Size(232, 57);
+            this.pnlExit.Size = new System.Drawing.Size(343, 71);
             this.pnlExit.TabIndex = 2;
             this.pnlExit.Click += new System.EventHandler(this.pnlExit_Click);
             // 
@@ -76,7 +76,7 @@
             this.Controls.Add(this.pnlPlay);
             this.Controls.Add(this.pnlLevels);
             this.DoubleBuffered = true;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MaximizeBox = false;
             this.Name = "MenuForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

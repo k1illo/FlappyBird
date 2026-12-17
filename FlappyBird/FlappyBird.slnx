@@ -1,6 +1,5 @@
 <Solution>
-  <Folder Name="/Resources/" />
-  <Project Path="../MenuForm/MenuForm.csproj" Id="2c36ce27-76bc-4853-b02a-6aa2004addcc" />
-  <Project Path="../SelectLevels/SelectLevels.csproj" Id="b9aace6e-ed95-4b39-8568-bd8778fb679b" />
-  <Project Path="FlappyBird.csproj" Id="b9fa2058-e568-449d-8e06-169af1149651" />
+  <Project Path="D:/Березин/УЧЕБНАЯ ПРАКТИКА/FlappyBird_Berezin/FlappyBird/FlappyBird.csproj" Id="b9fa2058-e568-449d-8e06-169af1149651" />
+  <Project Path="D:/Березин/УЧЕБНАЯ ПРАКТИКА/FlappyBird_Berezin/MenuForm/MenuForm.csproj" Id="2c36ce27-76bc-4853-b02a-6aa2004addcc" />
+  <Project Path="D:/Березин/УЧЕБНАЯ ПРАКТИКА/FlappyBird_Berezin/SelectLevels/SelectLevels.csproj" Id="b9aace6e-ed95-4b39-8568-bd8778fb679b" />
 </Solution>

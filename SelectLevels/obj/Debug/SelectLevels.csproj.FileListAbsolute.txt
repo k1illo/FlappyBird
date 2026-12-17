@@ -1,0 +1,28 @@
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.csproj.AssemblyReference.cache
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.SelectLevel.resources
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.Properties.Resources.resources
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.csproj.GenerateResource.cache
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.csproj.CoreCompileInputs.cache
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\bin\Debug\SelectLevels.exe.config
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\bin\Debug\SelectLevels.exe
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\bin\Debug\SelectLevels.pdb
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\bin\Debug\FlappyBird.exe
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\bin\Debug\FlappyBird.pdb
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\bin\Debug\FlappyBird.exe.config
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLe.32A777C9.Up2Date
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.exe
+D:\Березин\УЧЕБНАЯ ПРАКТИКА\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\bin\Debug\SelectLevels.exe.config
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\bin\Debug\SelectLevels.exe
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\bin\Debug\SelectLevels.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\bin\Debug\FlappyBird.exe
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\bin\Debug\FlappyBird.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\bin\Debug\FlappyBird.exe.config
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.csproj.AssemblyReference.cache
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.SelectLevel.resources
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.Properties.Resources.resources
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.csproj.GenerateResource.cache
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.csproj.CoreCompileInputs.cache
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLe.32A777C9.Up2Date
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.exe
+H:\Личные\Андрей\FlappyBird_Berezin\SelectLevels\obj\Debug\SelectLevels.pdb

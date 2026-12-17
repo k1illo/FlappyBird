@@ -1,0 +1,9 @@
+H:\Личные\Андрей\FlappyBird_Berezin\HardGameForm\bin\Debug\HardGameForm.exe.config
+H:\Личные\Андрей\FlappyBird_Berezin\HardGameForm\bin\Debug\HardGameForm.exe
+H:\Личные\Андрей\FlappyBird_Berezin\HardGameForm\bin\Debug\HardGameForm.pdb
+H:\Личные\Андрей\FlappyBird_Berezin\HardGameForm\obj\Debug\HardGameForm.csproj.AssemblyReference.cache
+H:\Личные\Андрей\FlappyBird_Berezin\HardGameForm\obj\Debug\HardGameForm.Properties.Resources.resources
+H:\Личные\Андрей\FlappyBird_Berezin\HardGameForm\obj\Debug\HardGameForm.csproj.GenerateResource.cache
+H:\Личные\Андрей\FlappyBird_Berezin\HardGameForm\obj\Debug\HardGameForm.csproj.CoreCompileInputs.cache
+H:\Личные\Андрей\FlappyBird_Berezin\HardGameForm\obj\Debug\HardGameForm.exe
+H:\Личные\Андрей\FlappyBird_Berezin\HardGameForm\obj\Debug\HardGameForm.pdb

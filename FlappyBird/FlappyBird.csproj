@@ -46,16 +46,44 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="GameForm.cs">
+    <Compile Include="EasyGameForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="GameForm.Designer.cs">
-      <DependentUpon>GameForm.cs</DependentUpon>
+    <Compile Include=".Designer.cs">
+      <DependentUpon>EasyGameForm.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GameOver.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GameOver.Designer.cs">
+      <DependentUpon>GameOver.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HardGameForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HardGameForm.Designer.cs">
+      <DependentUpon>HardGameForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MediumGameForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MediumGameForm.Designer.cs">
+      <DependentUpon>MediumGameForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="GameForm.resx">
-      <DependentUpon>GameForm.cs</DependentUpon>
+    <EmbeddedResource Include="EasyGameForm.resx">
+      <DependentUpon>EasyGameForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GameOver.resx">
+      <DependentUpon>GameOver.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HardGameForm.resx">
+      <DependentUpon>HardGameForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MediumGameForm.resx">
+      <DependentUpon>MediumGameForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -65,6 +93,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -78,6 +107,33 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="WMPLib">
+      <Guid>{6BF52A50-394A-11D3-B153-00C04F79FAA6}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\coin.png" />
+    <Content Include="Resources\music_menu.wav" />
+    <Content Include="Resources\BIRD.png" />
+    <Content Include="Resources\Bottom.png" />
+    <Content Include="Resources\fly.wav" />
+    <Content Include="Resources\FLOOR.png" />
+    <Content Include="Resources\Level_EASY.png" />
+    <Content Include="Resources\Level_HARD.png" />
+    <Content Include="Resources\Level_MEDIUM.png" />
+    <Content Include="Resources\Menu.png" />
+    <Content Include="Resources\Select_Levels.png" />
+    <Content Include="Resources\die.wav" />
+    <Content Include="Resources\point.wav" />
+    <Content Include="Resources\Top.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
